@@ -1,0 +1,51 @@
+name: Run Ledger CI
+
+on: [push, pull_request]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Dependencies & Playwright
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          playwright install chromium
+
+
+      - name: Schema Drift Gate (Alembic Check)
+        run: |
+          rm -f merchant.db
+          alembic upgrade head
+          alembic check
+
+      - name: API Contract Gate (OpenAPI Export)
+        run: |
+          python -c "import json; from src.program import app; open('openapi.snapshot.json', 'w').write(json.dumps(app.openapi(), indent=2))"
+
+      - name: Dependency CVE & SAST Security Gates
+        run: |
+          pip-audit
+          bandit -r src/
+
+      - name: Run Unit, ACID Rollback, Rate Limit, Outbox & WCAG/Mobile Tests
+        run: |
+          rm -f merchant.db
+          alembic upgrade head
+          pytest tests/program_test.py -v
+
+      - name: Verify Backup Runbook
+        run: bash runbooks/backup_restore.sh
+
+      - name: Run Locust Load Test (10s Headless)
+        run: |
+          uvicorn src.program:app --port 8000 &
+          SERVER_PID=$!
+          sleep 2
+          locust -f tests/load_test.py --headless -u 20 -r 5 -t 10s --host http://127.0.0.1:8000
+          kill $SERVER_PID
