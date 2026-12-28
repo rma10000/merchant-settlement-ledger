@@ -1,4 +1,4 @@
-name: Run Ledger CI
+name: Run Ledger
 
 on: [push, pull_request]
 
