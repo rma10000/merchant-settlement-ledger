@@ -2,7 +2,7 @@
 
 [![Run Ledger](https://github.com/rma10000/merchant-settlement-ledger/actions/workflows/run_ledger.yml/badge.svg)](https://github.com/rma10000/merchant-settlement-ledger/actions/workflows/run_ledger.yml)
 
-UK merchant payout and double-entry ledger API built with Python, FastAPI, PostgreSQL/SQLite, and Alembic to handle merchant sign-in, IP rate limits, atomic GBP transfers, schema migrations, backups, and mobile-accessible web checks 
+UK merchant payout and GBP ledger built with Python, FastAPI, PostgreSQL/SQLite, and Alembic. Includes Authentication JWT login, IP rate limits, backups, security testing and mobile tests
 
 ## Why I Built This
 
