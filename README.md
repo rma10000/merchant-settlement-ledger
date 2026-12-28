@@ -135,7 +135,7 @@ merchant-settlement-ledger/
 │   ├── program_test.py                # Auth, RBAC, transaction rollback, idempotency, mobile & accessibility tests
 │   ├── load_test.py                   # Locust load test (default)
 │   └── load_test.js                   # k6 performance test (backup)
-├── merchantdock                       # FastAPI Container Build File
+├── merchantdock.dockefile             # FastAPI Container Build File
 ├── alembic.ini                        # Alembic settings
 ├── merchantdocker.yml                 # PostgreSQL 16 + FastAPI local stack
 ├── requirements.txt                   # Python Dependencies
